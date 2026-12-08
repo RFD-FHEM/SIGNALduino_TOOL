@@ -24,8 +24,7 @@ use warnings;
 
 eval {use Data::Dumper qw(Dumper);1};
 eval {use HttpUtils;1};
-eval {use JSON::PP qw(decode_json);1};
-eval {use JSON::XS qw(decode_json);1};
+eval { require JSON::XS; JSON::XS->import('decode_json'); 1 } or eval { require JSON::PP; JSON::PP->import('decode_json'); 1 };
 
 use FHEM::Devices::SIGNALduino::SD_Protocols;
 use FHEM::Meta;                       # https://wiki.fhem.de/wiki/Meta for SVN Revision
@@ -908,6 +907,7 @@ sub SIGNALduino_TOOL_Set {
 
     ## delete all device in room ##
     if ($cmd eq 'delete_room_with_all_Devices') {
+      return "Please specify a room name!" if (!defined($a[1]) || $a[1] eq '');
       Log3 $name, 2, "$name: cmd $cmd, for room $a[1]";
       CommandDelete($hash, "room=$a[1]");
       $return = "all devices delete on room $a[1]";
