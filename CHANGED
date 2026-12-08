@@ -1,3 +1,7 @@
+2026-12-08 - Update 88_SIGNALduino_TOOL.pm
+
+- fix PERL WARNING: Prototype mismatch
+- fix PERL WARNING: Use of uninitialized value in concatenation
 2026-11-02 - Update 88_SIGNALduino_TOOL.pm
 
 added doc option "latest scan log"
